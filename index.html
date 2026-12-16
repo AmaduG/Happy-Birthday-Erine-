@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +20,7 @@ body {
 }
 
 .container {
-  padding: 55px 20px;
+  padding: 45px 20px;
   max-width: 750px;
   margin: auto;
 }
@@ -38,8 +39,6 @@ button {
   cursor: pointer;
 }
 
-button:hover { background: #bd315f; }
-
 input {
   padding: 15px;
   border: 2px solid #e75480;
@@ -49,14 +48,6 @@ input {
   max-width: 300px;
   text-align: center;
   margin: 15px;
-}
-
-.card {
-  background: rgba(255,255,255,.88);
-  padding: 28px;
-  border-radius: 25px;
-  margin-top: 30px;
-  box-shadow: 0 8px 25px rgba(150,50,90,.12);
 }
 
 .hidden { display: none; }
@@ -70,16 +61,14 @@ input {
   50% { transform: scale(1.2); }
 }
 
-/* BACKGROUND PHOTOS */
 .memory-background {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 50vh);
   overflow: hidden;
-  pointer-events: none;
 }
 
 .memory-background img {
@@ -87,17 +76,33 @@ input {
   height: 100%;
   object-fit: cover;
   opacity: .25;
-  filter: saturate(.85);
 }
 
 #mainWebsite {
   position: relative;
-  z-index: 1;
+  isolation: isolate;
+}
+
+#mainWebsite::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,240,245,.35);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.card {
+  background: rgba(255,255,255,.9);
+  padding: 28px;
+  border-radius: 25px;
+  margin-top: 30px;
+  box-shadow: 0 8px 25px rgba(150,50,90,.12);
 }
 
 footer {
   margin-top: 50px;
-  font-size: 14px;
+  padding-bottom: 30px;
 }
 </style>
 </head>
@@ -108,14 +113,12 @@ footer {
 <div class="container" id="lockScreen">
 
 <div class="heart">❤️</div>
-
 <h1>A Little Surprise</h1>
 
 <p>Welcome to your own little world, beautiful.</p>
-
 <p>Enter the secret password to unlock your surprise.</p>
 
-<p style="font-size:15px;color:#bd315f;">
+<p style="font-size:15px;">
 💡 Hint: Your favorite show + your age
 </p>
 
@@ -124,28 +127,26 @@ placeholder="Enter your password">
 
 <br>
 
-<button onclick="unlock()">
-Unlock My Surprise ❤️
-</button>
+<button onclick="unlock()">Unlock My Surprise ❤️</button>
 
 <p id="error" style="color:red;"></p>
 
 </div>
 
-<!-- WEBSITE AFTER UNLOCKING -->
-<div class="container hidden" id="mainWebsite">
+<!-- UNLOCKED WEBSITE -->
+<div class="hidden" id="mainWebsite">
 
-<!-- SIX BACKGROUND PHOTOS -->
-<div class="memory-background" aria-hidden="true">
-
-<img src="photo-1.jpeg" alt="">
-<img src="photo-2.jpeg" alt="">
-<img src="photo-3.webp" alt="">
-<img src="photo-4.jpeg" alt="">
-<img src="photo-5.jpeg" alt="">
-<img src="photo-6.jpeg" alt="">
-
+<!-- YOUR SIX PICTURES -->
+<div class="memory-background">
+<img src="photo-1%5B1%5D.jpeg" alt="">
+<img src="photo-2%5B1%5D.jpeg" alt="">
+<img src="photo-3%5B1%5D.webp" alt="">
+<img src="photo-4%5B1%5D.jpeg" alt="">
+<img src="photo-5%5B1%5D.jpeg" alt="">
+<img src="photo-6%5B1%5D.jpeg" alt="">
 </div>
+
+<div class="container">
 
 <div class="heart">❤️</div>
 
@@ -156,13 +157,11 @@ I made something special just for you.
 This little website is a reminder of how special you are to me.
 </p>
 
-<!-- LOVE LETTER -->
 <button onclick="showLetter()">
 Open Your Surprise 💌
 </button>
 
 <div class="card hidden" id="letter">
-
 <h2>A Letter For You ❤️</h2>
 
 <p>
@@ -177,102 +176,61 @@ Never forget how amazing you are.
 </p>
 
 <h2>With Love ❤️</h2>
-
 </div>
 
-<!-- RELATIONSHIP QUESTION -->
 <div class="card">
-
 <h2>A Little Question 💕</h2>
-
 <p>Do you know how much you mean to me?</p>
 
-<button onclick="answer()">
-Yes ❤️
-</button>
-
-<button onclick="answer()">
-Tell me more 🥰
-</button>
+<button onclick="answer()">Yes ❤️</button>
+<button onclick="answer()">Tell me more 🥰</button>
 
 <p id="answer"></p>
-
 </div>
 
-<!-- SURPRISE -->
 <div class="card">
-
 <h2>One More Surprise 🎁</h2>
-
-<button onclick="surprise()">
-Click Me!
-</button>
-
+<button onclick="surprise()">Click Me!</button>
 <p id="surprise"></p>
-
 </div>
 
-<footer>
-Made with ❤️ just for Erine
-</footer>
+<footer>Made with ❤️ just for Erine</footer>
 
+</div>
 </div>
 
 <script>
-
-// PASSWORD
 const SECRET_PASSWORD = "nana21";
 
 function unlock() {
+  const entered = document.getElementById("password").value;
 
-const entered =
-document.getElementById("password").value;
-
-if (entered === SECRET_PASSWORD) {
-
-document.getElementById("lockScreen")
-.classList.add("hidden");
-
-document.getElementById("mainWebsite")
-.classList.remove("hidden");
-
-} else {
-
-document.getElementById("error").innerText =
-"Oops! That's not the password. Try again ❤️";
-
+  if (entered === SECRET_PASSWORD) {
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("mainWebsite").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText =
+      "Wrong password! Try again ❤️";
+  }
 }
 
-}
-
-// PRESS ENTER TO UNLOCK
-document.getElementById("password")
-.addEventListener("keydown", function(event) {
-
-if (event.key === "Enter") {
-unlock();
-}
-
+document.getElementById("password").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") unlock();
 });
 
-// LOVE LETTER
 function showLetter() {
-document.getElementById("letter")
-.classList.remove("hidden");
+  document.getElementById("letter").classList.remove("hidden");
 }
 
-// QUESTION
 function answer() {
-document.getElementById("answer").innerText =
-"You mean the world to me. More than you know! ❤️";
+  document.getElementById("answer").innerText =
+    "You mean the world to me. More than you know! ❤️";
 }
 
-// SURPRISE
 function surprise() {
-document.getElementById("surprise").innerText =
-"If I could choose again, I'd still choose you. ❤️";
+  document.getElementById("surprise").innerText =
+    "If I could choose again, I'd still choose you. ❤️";
 }
-
 </script>
 
 </body>
