@@ -104,11 +104,40 @@ footer {
   margin-top: 50px;
   padding-bottom: 30px;
 }
+  .music-button {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  background: #e75480;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+}
 </style>
 </head>
 
 <body>
+<!-- MUSIC BUTTON -->
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
+  ▶ Play Didn't Cha Know
+</button>
 
+<!-- YOUTUBE MUSIC PLAYER -->
+<div id="musicPlayer" style="display:none; position:fixed; top:65px; right:15px; z-index:1000;">
+  <iframe
+    id="youtubePlayer"
+    width="300"
+    height="170"
+    src="https://www.youtube.com/embed/Np21rH7Ldto"
+    title="Didn't Cha Know by Erykah Badu"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
 <!-- PASSWORD SCREEN -->
 <div class="container" id="lockScreen">
 
@@ -230,6 +259,18 @@ function answer() {
 function surprise() {
   document.getElementById("surprise").innerText =
     "If I could choose again, I'd still choose you. ❤️";
+}
+  function toggleMusic() {
+  const player = document.getElementById("musicPlayer");
+  const button = document.getElementById("musicButton");
+
+  if (player.style.display === "none") {
+    player.style.display = "block";
+    button.innerText = "🎵 Close Music";
+  } else {
+    player.style.display = "none";
+    button.innerText = "▶ Play Didn't Cha Know";
+  }
 }
 </script>
 
