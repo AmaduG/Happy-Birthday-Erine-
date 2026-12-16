@@ -5,150 +5,274 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Erine ❤️</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
-margin: 0;
-font-family: Georgia, serif;
-background: linear-gradient(135deg,#ffe0ec,#fff0f5,#ffc4d6);
-color: #8e294e;
-text-align: center;
-min-height: 100vh;
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ffe0ec,#fff0f5,#ffc4d6);
+  color: #8e294e;
+  text-align: center;
+  min-height: 100vh;
 }
+
 .container {
-padding: 65px 20px;
-max-width: 650px;
-margin: auto;
+  padding: 55px 20px;
+  max-width: 750px;
+  margin: auto;
 }
+
 h1 { font-size: 38px; }
 p { font-size: 18px; line-height: 1.7; }
+
 button {
-background: #e75480;
-color: white;
-border: none;
-padding: 15px 25px;
-margin: 10px;
-border-radius: 30px;
-font-size: 16px;
-cursor: pointer;
+  background: #e75480;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
 }
+
 button:hover { background: #bd315f; }
+
 input {
-padding: 15px;
-border: 2px solid #e75480;
-border-radius: 25px;
-font-size: 17px;
-width: 90%;
-max-width: 300px;
-text-align: center;
-margin: 15px;
+  padding: 15px;
+  border: 2px solid #e75480;
+  border-radius: 25px;
+  font-size: 17px;
+  width: 90%;
+  max-width: 300px;
+  text-align: center;
+  margin: 15px;
 }
+
 .card {
-background: rgba(255,255,255,.85);
-padding: 30px;
-border-radius: 25px;
-margin-top: 30px;
-box-shadow: 0 8px 25px rgba(150,50,90,.12);
+  background: rgba(255,255,255,.88);
+  padding: 28px;
+  border-radius: 25px;
+  margin-top: 30px;
+  box-shadow: 0 8px 25px rgba(150,50,90,.12);
 }
+
 .hidden { display: none; }
+
 .heart {
-font-size: 55px;
-animation: beat 1s infinite;
+  font-size: 55px;
+  animation: beat 1s infinite;
 }
+
 @keyframes beat {
-50% { transform: scale(1.2); }
+  50% { transform: scale(1.2); }
 }
-footer { margin-top: 60px; }
+
+/* BACKGROUND PHOTOS */
+.memory-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 50vh);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.memory-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .25;
+  filter: saturate(.85);
+}
+
+#mainWebsite {
+  position: relative;
+  z-index: 1;
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 14px;
+}
 </style>
 </head>
+
 <body>
 
+<!-- PASSWORD SCREEN -->
 <div class="container" id="lockScreen">
+
 <div class="heart">❤️</div>
+
 <h1>A Little Surprise</h1>
+
 <p>Welcome to your own little world, beautiful.</p>
+
 <p>Enter the secret password to unlock your surprise.</p>
+
 <p style="font-size:15px;color:#bd315f;">
 💡 Hint: Your favorite show + your age
 </p>
-<input type="password" id="password" placeholder="Enter your password">
+
+<input type="password" id="password"
+placeholder="Enter your password">
+
 <br>
-<button onclick="unlock()">Unlock My Surprise ❤️</button>
+
+<button onclick="unlock()">
+Unlock My Surprise ❤️
+</button>
+
 <p id="error" style="color:red;"></p>
+
 </div>
 
+<!-- WEBSITE AFTER UNLOCKING -->
 <div class="container hidden" id="mainWebsite">
+
+<!-- SIX BACKGROUND PHOTOS -->
+<div class="memory-background" aria-hidden="true">
+
+<img src="photo-1.jpeg" alt="">
+<img src="photo-2.jpeg" alt="">
+<img src="photo-3.webp" alt="">
+<img src="photo-4.jpeg" alt="">
+<img src="photo-5.jpeg" alt="">
+<img src="photo-6.jpeg" alt="">
+
+</div>
+
 <div class="heart">❤️</div>
+
 <h1>Happy Birthday, Erine!</h1>
+
 <p>
 I made something special just for you.
 This little website is a reminder of how special you are to me.
 </p>
 
-<button onclick="showLetter()">Open Your Surprise 💌</button>
+<!-- LOVE LETTER -->
+<button onclick="showLetter()">
+Open Your Surprise 💌
+</button>
 
 <div class="card hidden" id="letter">
+
 <h2>A Letter For You ❤️</h2>
+
 <p>
 You are someone truly special to me.
 I hope today brings you happiness, laughter,
 and everything your heart desires.
 </p>
+
 <p>
 I appreciate you more than words can explain.
 Never forget how amazing you are.
 </p>
+
 <h2>With Love ❤️</h2>
+
 </div>
 
+<!-- RELATIONSHIP QUESTION -->
 <div class="card">
+
 <h2>A Little Question 💕</h2>
+
 <p>Do you know how much you mean to me?</p>
-<button onclick="answer()">Yes ❤️</button>
-<button onclick="answer()">Tell me more 🥰</button>
+
+<button onclick="answer()">
+Yes ❤️
+</button>
+
+<button onclick="answer()">
+Tell me more 🥰
+</button>
+
 <p id="answer"></p>
+
 </div>
 
+<!-- SURPRISE -->
 <div class="card">
+
 <h2>One More Surprise 🎁</h2>
-<button onclick="surprise()">Click Me!</button>
+
+<button onclick="surprise()">
+Click Me!
+</button>
+
 <p id="surprise"></p>
+
 </div>
 
-<footer>Made with ❤️ just for Erine</footer>
+<footer>
+Made with ❤️ just for Erine
+</footer>
+
 </div>
 
 <script>
+
+// PASSWORD
 const SECRET_PASSWORD = "nana21";
 
 function unlock() {
-const entered = document.getElementById("password").value;
+
+const entered =
+document.getElementById("password").value;
+
 if (entered === SECRET_PASSWORD) {
-document.getElementById("lockScreen").classList.add("hidden");
-document.getElementById("mainWebsite").classList.remove("hidden");
+
+document.getElementById("lockScreen")
+.classList.add("hidden");
+
+document.getElementById("mainWebsite")
+.classList.remove("hidden");
+
 } else {
+
 document.getElementById("error").innerText =
 "Oops! That's not the password. Try again ❤️";
-}
+
 }
 
-document.getElementById("password").addEventListener("keydown", function(event) {
-if (event.key === "Enter") unlock();
+}
+
+// PRESS ENTER TO UNLOCK
+document.getElementById("password")
+.addEventListener("keydown", function(event) {
+
+if (event.key === "Enter") {
+unlock();
+}
+
 });
 
+// LOVE LETTER
 function showLetter() {
-document.getElementById("letter").classList.remove("hidden");
+document.getElementById("letter")
+.classList.remove("hidden");
 }
 
+// QUESTION
 function answer() {
 document.getElementById("answer").innerText =
 "You mean the world to me. More than you know! ❤️";
 }
 
+// SURPRISE
 function surprise() {
 document.getElementById("surprise").innerText =
 "If I could choose again, I'd still choose you. ❤️";
 }
+
 </script>
 
 </body>
