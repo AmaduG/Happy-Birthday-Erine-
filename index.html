@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Erine ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: Georgia, serif;
+background: linear-gradient(135deg,#ffe0ec,#fff0f5,#ffc4d6);
+color: #8e294e;
+text-align: center;
+min-height: 100vh;
+}
+.container {
+padding: 65px 20px;
+max-width: 650px;
+margin: auto;
+}
+h1 { font-size: 38px; }
+p { font-size: 18px; line-height: 1.7; }
+button {
+background: #e75480;
+color: white;
+border: none;
+padding: 15px 25px;
+margin: 10px;
+border-radius: 30px;
+font-size: 16px;
+cursor: pointer;
+}
+button:hover { background: #bd315f; }
+input {
+padding: 15px;
+border: 2px solid #e75480;
+border-radius: 25px;
+font-size: 17px;
+width: 90%;
+max-width: 300px;
+text-align: center;
+margin: 15px;
+}
+.card {
+background: rgba(255,255,255,.85);
+padding: 30px;
+border-radius: 25px;
+margin-top: 30px;
+box-shadow: 0 8px 25px rgba(150,50,90,.12);
+}
+.hidden { display: none; }
+.heart {
+font-size: 55px;
+animation: beat 1s infinite;
+}
+@keyframes beat {
+50% { transform: scale(1.2); }
+}
+footer { margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<div class="container" id="lockScreen">
+<div class="heart">❤️</div>
+<h1>A Little Surprise</h1>
+<p>Welcome to your own little world, beautiful.</p>
+<p>Enter the secret password to unlock your surprise.</p>
+<p style="font-size:15px;color:#bd315f;">
+💡 Hint: Your favorite show + your age
+</p>
+<input type="password" id="password" placeholder="Enter your password">
+<br>
+<button onclick="unlock()">Unlock My Surprise ❤️</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<div class="container hidden" id="mainWebsite">
+<div class="heart">❤️</div>
+<h1>Happy Birthday, Erine!</h1>
+<p>
+I made something special just for you.
+This little website is a reminder of how special you are to me.
+</p>
+
+<button onclick="showLetter()">Open Your Surprise 💌</button>
+
+<div class="card hidden" id="letter">
+<h2>A Letter For You ❤️</h2>
+<p>
+You are someone truly special to me.
+I hope today brings you happiness, laughter,
+and everything your heart desires.
+</p>
+<p>
+I appreciate you more than words can explain.
+Never forget how amazing you are.
+</p>
+<h2>With Love ❤️</h2>
+</div>
+
+<div class="card">
+<h2>A Little Question 💕</h2>
+<p>Do you know how much you mean to me?</p>
+<button onclick="answer()">Yes ❤️</button>
+<button onclick="answer()">Tell me more 🥰</button>
+<p id="answer"></p>
+</div>
+
+<div class="card">
+<h2>One More Surprise 🎁</h2>
+<button onclick="surprise()">Click Me!</button>
+<p id="surprise"></p>
+</div>
+
+<footer>Made with ❤️ just for Erine</footer>
+</div>
+
+<script>
+const SECRET_PASSWORD = "nana21";
+
+function unlock() {
+const entered = document.getElementById("password").value;
+if (entered === SECRET_PASSWORD) {
+document.getElementById("lockScreen").classList.add("hidden");
+document.getElementById("mainWebsite").classList.remove("hidden");
+} else {
+document.getElementById("error").innerText =
+"Oops! That's not the password. Try again ❤️";
+}
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+if (event.key === "Enter") unlock();
+});
+
+function showLetter() {
+document.getElementById("letter").classList.remove("hidden");
+}
+
+function answer() {
+document.getElementById("answer").innerText =
+"You mean the world to me. More than you know! ❤️";
+}
+
+function surprise() {
+document.getElementById("surprise").innerText =
+"If I could choose again, I'd still choose you. ❤️";
+}
+</script>
+
+</body>
+</html>
